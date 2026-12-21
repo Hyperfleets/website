@@ -317,3 +317,19 @@ a:focus-visible,button:focus-visible{outline-color:var(--sunlight)}
 #owner-controls .owner-art > img {
   mask-image: linear-gradient(black 71%, transparent 99%);
 }
+@media(max-width:800px){
+ .section-label {margin-bottom:28px;font-size:12px;line-height:1.5;gap:10px}
+ .section-label>span:last-child {display:none}
+ .bento-card:not(.bento-photo-card) {padding:20px;min-height:300px}
+ .bento-map-card .mini-map {height:37%}
+ .bento-energy-card h3 {left:20px;right:20px;bottom:22px}
+ .bento-home-card .arrival-card {margin-top:22px;padding:16px}
+ .bento-rule-card .schedule-track {left:20px;right:20px;bottom:76px}
+ .bento-rule-card>small {right:20px;bottom:20px;font-size:13px}
+ .machine-study .sim-caption {flex-direction:column;gap:12px}
+ .machine-study .sim-controls button {width:44px;height:44px}
+ .machine-study .sim-caption p {font-size:15px}
+ .machine-study .sim-callout {max-width:min(225px,62vw);padding:9px}
+ .footer-card .footer-links {grid-template-columns:1fr}
+ .footer-card .footer-bottom a {min-height:44px;display:flex;align-items:center}
+}

@@ -15,7 +15,7 @@
 .dispatch-scene header span { margin-left:auto; color:#566173; font: .9em monospace }
 .load-art {
   position:absolute; bottom:0; left:-5%; width:52%; aspect-ratio:3/4;
-  background:url(/agent-lineup.png) no-repeat 0 0/400% auto;
+  background:url(/agent-lineup.webp) no-repeat 0 0/400% auto;
   mask-image:linear-gradient(black 58%,transparent 89%);
 }
 .load-evidence {
@@ -121,4 +121,25 @@
  .work-sample {width:68%;min-height:295px}
  .sample-inner .slack-post {margin-left:-44%;margin-top:15px}
  .sample-inner {min-height:255px;align-content:start}
+}
+@media(max-width:800px){
+ #owner-controls {padding:44px 20px}
+ #load-story h2 {margin:0 0 26px;font-size:clamp(34px,9vw,50px);text-wrap:balance}
+ .load-stage {grid-template-columns:minmax(0,1fr);gap:12px;padding:30px 0 14px}
+ .load-steps h3 {font-size:22px;gap:10px;margin-bottom:10px}
+ .load-steps p {font-size:15px;line-height:1.5}
+ .dispatch-scene {max-width:480px}
+ .dispatch-scene[data-agent="0"] {aspect-ratio:auto;min-height:300px}
+ .dispatch-scene header {font-size:13px;padding:12px 0}
+ .dispatch-scene[data-agent="0"] .load-art {width:43%;top:53%;transform:translateY(-50%)}
+ .load-evidence {width:61%;gap:6px}
+ .call-play {min-height:44px;font-size:13px;gap:5px}
+ .call-line {font-size:14px;line-height:1.42}
+ .sample-title button {min-width:44px;min-height:44px;display:grid;place-items:center}
+ .sample-title {min-height:44px;font-size:14px}
+ .dispatch-scene:not([data-agent="0"]) {min-height:360px;align-items:start;padding-top:54px}
+ .dispatch-scene:not([data-agent="0"]) .load-art {top:40%}
+ .work-sample {font-size:13px}
+ .sample-inner .slack-post {font-size:13px;margin-top:8px}
+ .paper-match>div {padding:8px 6px}
 }

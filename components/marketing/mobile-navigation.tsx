@@ -1,50 +1,38 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 
 const links = [
-  ['01', 'Our vision', '#vision'],
-  ['02', 'Our intelligence', '#network'],
-  ['03', 'Our approach', '#approach'],
-] as const;
+  ['Meet the team', '#workforce'],
+  ['Agent dashboards', '#agent-preview'],
+  ['How it works', '#owner-controls'],
+  ['Our vision', '#vision'],
+  ['Our intelligence', '#network'],
+  ['Our approach', '#approach'],
+];
 
 export function MobileNavigation() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const close = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', close);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener('keydown', close);
-    };
-  }, [open]);
-
+  const menu = useRef<HTMLDialogElement>(null);
   return (
-    <div className={`mobile-nav${open ? ' is-open' : ''}`}>
-      <button className="mobile-menu-trigger" type="button" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}>
-        <img src="/hyperfleets-nav-logo.png" alt="Hyperfleets" />
+    <div className="mobile-nav">
+      <button className="mobile-menu-trigger" type="button" aria-label="Open navigation" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
+        <img src="/hyperfleets-nav-logo.webp" alt="Hyperfleets" />
       </button>
-      <button className="mobile-menu-backdrop" type="button" aria-label="Close navigation" onClick={() => setOpen(false)} />
-      <aside className="mobile-menu-sheet" aria-hidden={!open} aria-label="Mobile navigation">
-        <div className="mobile-menu-handle" aria-hidden="true" />
-        <div className="mobile-menu-topline">
-          <span>Navigate</span>
-          <button type="button" aria-label="Close navigation" onClick={() => setOpen(false)}><X size={20} /></button>
+      <dialog className="phone-menu" ref={menu} aria-label="Mobile navigation"
+        onClick={event => { if (event.target === menu.current) menu.current.close(); }}>
+        <div>
+          <div className="mobile-menu-topline">
+            <span>Navigate</span>
+            <button type="button" aria-label="Close navigation" onClick={() => menu.current?.close()}><X size={20}/></button>
+          </div>
+          <nav>
+            {links.map(([label, href]) => <a key={href} href={href} onClick={() => menu.current?.close()}>
+              {label}<ArrowUpRight size={19}/>
+            </a>)}
+          </nav>
         </div>
-        <nav>
-          {links.map(([number, label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
-              <small>{number}</small><span>{label}</span><ArrowUpRight size={21} />
-            </a>
-          ))}
-        </nav>
-        <p>Software that makes machines smarter.</p>
-      </aside>
+      </dialog>
     </div>
   );
 }

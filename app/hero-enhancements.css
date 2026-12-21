@@ -221,3 +221,57 @@ body:has(.film-dialog[open]) { overflow:hidden }
    91% {opacity:0;translate:0 .2em;filter:blur(5px)}
  }
 }
+
+body:has(.phone-menu[open]) {overflow:hidden}
+.phone-menu {margin:auto auto max(14px,env(safe-area-inset-bottom)); width:min(440px,94vw); max-height:88dvh; padding:0; color:white; background:var(--background); border:1px solid #ffffff20; border-radius:24px; overscroll-behavior:contain}
+.phone-menu::backdrop {background:#0009;backdrop-filter:blur(6px)}
+.phone-menu>div {padding:12px 22px 18px}
+.phone-menu .mobile-menu-topline {padding-bottom:10px}
+.phone-menu .mobile-menu-topline button {width:44px;height:44px}
+.phone-menu nav {display:block}
+.phone-menu nav a {display:flex; align-items:center; justify-content:space-between; padding:15px 0; border-top:1px solid #ffffff23; font-size:17px}
+@media(prefers-reduced-motion:no-preference){
+ .phone-menu[open] {animation:sheet-in .32s ease-out}
+ @keyframes sheet-in {from {transform:translateY(40px);opacity:0}}
+}
+@media(max-width:800px){
+ .hero-scroll-stage .hero {position:relative; top:0; height:auto; min-height:calc(100svh - 16px); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 0 18px;gap:0}
+ .hero-scroll-stage {margin:8px 8px 14px}
+ .hero .navigation {flex:none}
+ .hero .hero-topline,.hero .hero-distant-title,.hero .hero-copy,.hero .hero-bottom {position:relative;inset:auto!important;transform:none;flex:none;margin:0 auto;text-align:center}
+ .hero .hero-topline {justify-content:center;margin-top:clamp(18px,4svh,42px)}
+ .hero-topline .eyebrow {font-size:13px}
+ .hero .hero-distant-title {margin-top:auto;padding-top:30px}
+ .hero .hero-distant-title h1 {font-size:min(9.9vw,54px);line-height:1.055;letter-spacing:-.055em;mask-image:none!important}
+ .hero .hero-copy {margin-top:clamp(10px,2.6svh,26px);margin-bottom:auto;width:91%;max-width:460px}
+ .hero .hero-copy p {font-size:clamp(14px,3.85vw,17px);line-height:1.46;text-wrap:pretty;margin:6px auto 20px;max-width:38ch}
+ .hero .watch-film {min-height:44px; margin:0; font-weight:500}
+ .hero .hero-bottom {margin-top:28px; width:100%}
+ .hero .hero-wordmark {font-size:14vw;line-height:.94}
+ .hero-orbit .hero-photo {will-change:auto}
+ .hero-shade {background:linear-gradient(#0003,#09080755 36%,#110e0b91 64%,#0e0b09eb)}
+ .film-dialog button {width:44px;height:44px;display:grid;place-items:center;top:4px;right:4px}
+ .headlight-reveal {height:145svh}
+ .headlight-sticky {height:100svh;min-height:510px}
+ .headlight-copy {top:9%;width:90%}
+ .headlight-copy h2 {font-size:clamp(32px,9.5vw,52px);margin:20px 0;line-height:1}
+ .headlight-copy p {font-size:15px;max-width:34ch;margin:auto}
+ .headlight-sticky .headlight-scene {top:68%;width:min(164cqw,112cqh)}
+}
+@media(max-width:800px) and (max-height:650px){
+ .hero .hero-copy p {margin:0 auto 12px;line-height:1.34}
+ .hero .hero-topline {margin-top:10px}
+ .hero .hero-distant-title {padding-top:16px}
+ .hero .hero-bottom {margin-top:18px}
+}
+@media(max-width:800px){
+ .hero .hero-wordmark {font-size:15.8vw}
+ @media(prefers-reduced-motion:no-preference){.hero-audience > span {animation-name:mobile-audience}}
+ .hero .hero-distant-title h1 span {will-change:auto}
+ @keyframes mobile-audience {
+   0%,45% {opacity:1;translate:0 0}
+   47%,96% {opacity:0;translate:0 -.16em}
+   97% {opacity:0;translate:0 .16em}
+   100% {opacity:1;translate:0 0}
+ }
+}

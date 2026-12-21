@@ -18,12 +18,12 @@ export default function Home() {
       <div className="hero-scroll-stage">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-orbit" aria-hidden="true">
-          <img className="hero-photo hero-view-front" src="/hero-desert-sky.png" alt="" fetchPriority="high" />
+          <img className="hero-photo hero-view-front" src="/hero-desert-sky.webp" alt="" fetchPriority="high" />
         </div>
         <div className="hero-grain" aria-hidden="true" />
         <div className="hero-shade" />
         <header className="navigation">
-          <a href="#top" className="brand" aria-label="Hyperfleets home"><img src="/hyperfleets-nav-logo.png" alt="Hyperfleets" /></a>
+          <a href="#top" className="brand" aria-label="Hyperfleets home"><img src="/hyperfleets-nav-logo.webp" alt="Hyperfleets" /></a>
           <nav aria-label="Main navigation"><a href="#vision">Our vision</a><a href="#network">Our intelligence</a><a href="#approach">Our approach <ArrowUpRight size={15}/></a></nav>
           <MobileNavigation />
         </header>
@@ -66,7 +66,7 @@ export default function Home() {
         </div>
         <div className="bento-grid">
           <article className="bento-card bento-photo-card">
-            <img src="/hero-road-cars-v3.png" alt="Autonomous vehicles moving through a coordinated road network" loading="lazy"/>
+            <img src="/hero-road-cars-v3.webp" alt="Autonomous vehicles moving through a coordinated road network" loading="lazy"/>
             <div><span className="bento-card-title"><Portrait index={1}/>Zayn · Vehicle allocation</span><h3>Match each load to a vehicle.</h3></div>
           </article>
           <article className="bento-card bento-rule-card">
@@ -112,7 +112,7 @@ export default function Home() {
       </section>
       <footer className="footer-wrap">
         <div className="footer-card">
-          <div className="footer-lead"><a href="#top" className="footer-brand" aria-label="Hyperfleets home"><img src="/hyperfleets-logo.png" alt="hyperfleets.ai"/></a><p>Connecting logistics systems to the work that follows.</p></div>
+          <div className="footer-lead"><a href="#top" className="footer-brand" aria-label="Hyperfleets home"><img loading="lazy" src="/hyperfleets-logo.webp" alt="hyperfleets.ai"/></a><p>Connecting logistics systems to the work that follows.</p></div>
           <div className="footer-links">
             <div><strong>Explore</strong><a href="#network">In development</a><a href="#vision">The orchestration layer</a><a href="#network">System architecture</a><a href="#owner-controls">Capabilities</a></div>
             <div><strong>System</strong><a href="#network">Orchestration intelligence</a><a href="#owner-controls">Operational decisions</a><a href="#approach">Initial focus</a></div>

@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight} from 'lucide-react';
 import './workforce.css';
 
@@ -15,6 +15,7 @@ export function Portrait({index}:{index:number}){
 }
 
 export function Workforce() {
+ const start = useRef<{x:number,y:number} | null>(null);
  const [turn,setTurn] = useState(0);
  const selected=((turn%4)+4)%4;
  const agent=agents[selected];
@@ -25,7 +26,16 @@ export function Workforce() {
  }}>
    <h2 id="crew-title">Meet your AI workforce.</h2>
    <p>Your team keeps its TMS. The agents handle calls, dispatch, tracking and billing inside it.</p>
-   <div className="crew-stage">
+   <div className="crew-stage" onTouchStart={event=>{
+     const touch=event.touches[0];
+     start.current=event.touches.length===1 ? {x:touch.clientX,y:touch.clientY} : null;
+   }} onTouchEnd={event=>{
+     if(!start.current) return;
+     const touch=event.changedTouches[0];
+     const dx=touch.clientX-start.current.x;
+     if(Math.abs(dx)>42 && Math.abs(dx)>Math.abs(touch.clientY-start.current.y)*1.4) move(dx<0?1:-1);
+     start.current=null;
+   }}>
     <div className="crew-lineup" role="group" aria-label="Choose an agent">
      {agents.map(({name,role},i)=>{
        const slot=(i-selected+4)%4;
@@ -105,12 +115,15 @@ export function AgentPreview() {
    <div className="agent-stack">
      <div>
        <h2 id="load-heading">How four agents move a load from request to invoice.</h2>
+       <div className="agent-options">
        {agents.map(({name},i) => <div className="load-choice" key={name} data-agent={i}>
          <button type="button" aria-expanded={selected===i} aria-controls="load-screen" onClick={()=>setSelected(i)}>
-           <Portrait index={i}/><span>{name} {snapshots[i].action}</span><ArrowRight size={18}/>
+           <Portrait index={i}/><span>{name}<span className="choice-action"> {snapshots[i].action}</span></span><ArrowRight size={18}/>
          </button>
          {selected===i && <p>{shot.copy}</p>}
        </div>)}
+       </div>
+       <div className="mobile-task" aria-live="polite"><strong>{agents[selected].name} {shot.action}</strong><p>{shot.copy}</p></div>
      </div>
      <div className="dashboard-landscape" data-agent={selected} id="load-screen" aria-live="polite" aria-atomic="true">
        <div className="load-window" key={selected}>

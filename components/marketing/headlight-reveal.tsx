@@ -48,7 +48,7 @@ export function HeadlightReveal() {
     >
       <div className="headlight-sticky">
         <div className="headlight-scene">
-          <img src="/truck-reveal.png" alt="A freight truck with illuminated headlights" />
+          <img loading="lazy" decoding="async" src="/truck-reveal.webp" alt="A freight truck with illuminated headlights" />
           <div className="headlight headlight-left" aria-hidden="true" />
           <div className="headlight headlight-right" aria-hidden="true" />
         </div>

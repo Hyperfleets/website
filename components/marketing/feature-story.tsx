@@ -29,7 +29,7 @@ function Call() {
   const [failed, setFailed] = useState(false);
   const turn = dialogue.filter(([start]) => start <= time).length - 1;
   return <>
-    <audio ref={player} src="/dana-call.mp3" preload="metadata"
+    <audio ref={player} src="/dana-call.mp3" preload="none"
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
       onTimeUpdate={event => setTime(event.currentTarget.currentTime)}
       onEnded={() => setTime(0)}/>
@@ -81,7 +81,7 @@ export function Film() {
     <dialog className="film-dialog" ref={modal} aria-label="One phone call"
       onClose={() => player.current?.pause()}
       onClick={event => { if(event.target === modal.current) modal.current.close(); }}>
-      <video ref={player} controls playsInline preload="none" poster="/one-phone-call.jpg" src="/one-phone-call.mp4"/>
+      <video ref={player} controls playsInline preload="none"  src="/one-phone-call.mp4"/>
       <button aria-label="Close film" onClick={() => modal.current?.close()}><X size={18}/></button>
     </dialog>
   </>;

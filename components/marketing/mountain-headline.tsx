@@ -14,15 +14,6 @@ export function MountainHeadline() {
     const stage=heading?.closest('.hero-scroll-stage');
     if(!heading || !hero || !stage) return;
     const mobile=window.matchMedia('(max-width: 800px)');
-    if(mobile.matches){
-      const holder=heading.parentElement!;
-      const letters=heading.firstElementChild as HTMLElement;
-      holder.style.top='40%';
-      heading.style.maskImage='none';
-      letters.style.transform='none';
-      letters.style.opacity='1';
-      return;
-    }
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     let progress=reduced.matches?1:0;
     let frame=0;
@@ -50,6 +41,11 @@ export function MountainHeadline() {
     const render=()=>{
       frame=0;
       if(disposed) return;
+      if(mobile.matches){
+        heading.parentElement!.style.removeProperty('top');
+        heading.style.removeProperty('mask-image');
+        return;
+      }
       const area=hero.getBoundingClientRect();
       const stageArea=stage.getBoundingClientRect();
       const distance=Math.max(1,stageArea.height-area.height);
@@ -63,10 +59,15 @@ export function MountainHeadline() {
     const schedule=()=>{if(!frame) frame=requestAnimationFrame(render);};
     const observer=new ResizeObserver(schedule);observer.observe(hero);observer.observe(heading);
     document.fonts.ready.then(()=>{if(!disposed) schedule();});
-    window.addEventListener('scroll',schedule,{passive:true});
+    const syncMode=()=>{
+      window.removeEventListener('scroll',schedule);
+      if(!mobile.matches) window.addEventListener('scroll',schedule,{passive:true});
+      schedule();
+    };
+    mobile.addEventListener('change',syncMode);
+    syncMode();
     reduced.addEventListener('change',schedule);
-    render();
-    return()=>{disposed=true;observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);reduced.removeEventListener('change',schedule);};
+    return()=>{mobile.removeEventListener('change',syncMode);disposed=true;observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);reduced.removeEventListener('change',schedule);};
   },[]);
   return <h1 ref={ref} id="hero-title" aria-label="Operational intelligence for logistics and fleet operators.">
     <span aria-hidden="true" style={{display: 'block'}}>Operational intelligence<br />
