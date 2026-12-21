@@ -179,3 +179,45 @@ html.inertial-scroll{scroll-behavior:auto}
   .intelligence-section{position:relative;top:auto}
   .dark-return{margin-top:0}
 }
+
+.hero .hero-copy { top:74% }
+.hero .hero-copy p { margin-bottom:16px }
+.watch-film { display:inline-flex; align-items:center; gap:7px; color:#fff; cursor:pointer; font-size:15px; padding:8px; margin-bottom:8px; text-shadow:0 1px 6px #000 }
+.watch-film svg { transition:translate .2s }
+.watch-film:hover svg { translate:3px -3px }
+.film-dialog { margin:auto; padding:0; border:0; width:min(82vw,1050px,135vh); background:black; border-radius:22px; overflow:hidden }
+.film-dialog::backdrop { background:#050609bd; backdrop-filter:blur(6px) }
+body:has(.film-dialog[open]) { overflow:hidden }
+.film-dialog button { position:absolute; right:14px; top:14px; background:#000b; color:white; border-radius:50%; padding:9px; cursor:pointer }
+.film-dialog video { width:100%; aspect-ratio:16/9; display:block }
+.headlight-sticky .headlight-scene { width:min(158cqw,132cqh); top:63%; transform:translate(-50%,-50%) scale(calc(.9 + var(--lights)*.14)); mask-image:linear-gradient(transparent,#000 25%,#000 85%,transparent) }
+.headlight-scene .headlight { top:68.5%; width:9%; height:2.8%; opacity:var(--lights); box-shadow:0 0 55px 8px #badcff66; border-radius:50% }
+.headlight-scene .headlight-left { left:31.7% }
+.headlight-scene .headlight-right { left:68.3% }
+.headlight-copy { top:8%; text-shadow:0 2px 14px black }
+.headlight-copy h2 { font-size:clamp(36px,min(6.3vw,8vh),96px) }
+.headlight-copy p { color:#ddd }
+@media(max-width:800px){
+ .hero .hero-copy { top:72% }
+ .hero .hero-distant-title { top:34%!important }
+ .film-dialog { width:93vw; border-radius:14px }
+ .headlight-copy { top:13% }
+ .headlight-sticky .headlight-scene { top:65% }
+}
+@media(max-height:760px){
+ .hero .hero-copy p { margin-bottom:8px; line-height:1.35 }
+ .watch-film { margin:0; padding:5px }
+ .hero .hero-copy {top:73%}
+}
+.hero-audience {display:inline-grid;vertical-align:top}
+.hero-audience > span {grid-area:1/1;white-space:nowrap}
+.hero-audience > span:last-child {opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .hero-audience > span {animation:audience-change 7s ease-in-out infinite}
+ .hero-audience > span:last-child {animation-delay:-3.5s}
+ @keyframes audience-change {
+   0%,42%,100% {opacity:1;translate:0 0;filter:blur(0)}
+   50%,90% {opacity:0;translate:0 -.2em;filter:blur(5px)}
+   91% {opacity:0;translate:0 .2em;filter:blur(5px)}
+ }
+}

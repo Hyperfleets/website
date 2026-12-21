@@ -48,15 +48,15 @@ export function HeadlightReveal() {
     >
       <div className="headlight-sticky">
         <div className="headlight-scene">
-          <img src="/car-reveal.png" alt="A dark vehicle emerging from shadow" />
+          <img src="/truck-reveal.png" alt="A freight truck with illuminated headlights" />
           <div className="headlight headlight-left" aria-hidden="true" />
           <div className="headlight headlight-right" aria-hidden="true" />
         </div>
         <div className="car-vignette" />
         <div className="headlight-copy">
-          <span>AUTONOMY GETS THE VEHICLE DOWN THE ROAD</span>
-          <h2 id="headlight-title">Driving is one problem.<br />Running the fleet is another.</h2>
-          <p>Hyperfleets works above the autonomy stack to coordinate the operation.</p>
+          <span>FREIGHT OPERATIONS</span>
+          <h2 id="headlight-title">Handle more freight<br />with the same team.</h2>
+          <p>Automate back-office work without hiring more dispatchers.</p>
         </div>
         <ArrowDown className="reveal-arrow" aria-hidden="true" />
       </div>

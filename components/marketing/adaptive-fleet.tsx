@@ -14,14 +14,14 @@ const redirectLeg = 'M 400 380 L 400 230 Q 400 200 430 200 L 640 200 Q 670 200 6
 const finalLeg = 'M 670 230 L 670 380 Q 670 410 700 410 L 850 410';
 const blocks = [[130,120,210,45],[445,120,175,45],[720,120,225,45],[130,250,210,110],[450,250,165,110],[720,250,225,110],[140,455,195,50],[450,455,155,50],[725,455,220,50]];
 const stages = [
-  { at: 0, title: 'A new pickup is requested.', detail: 'Flight HF204 is due at Terminal A. Two passengers need a car.', label: 'New pickup · Terminal A', sub: 'Flight HF204 · 2 passengers', dark: false },
-  { at: 1.5, title: 'Car 48 is dispatched.', detail: 'Hyperfleets assigns the closest available car and sends the pickup route.', label: 'Hyperfleets → Car 48', sub: 'Proceed to Terminal A · pickup assigned', dark: true },
-  { at: 4, title: 'The flight is delayed.', detail: 'HF204 is now 25 minutes late. Car 48 pauses at the junction while Hyperfleets updates its assignment.', label: 'HF204 delayed +25 min', sub: 'Terminal A pickup moved to a later slot', dark: false },
-  { at: 5.5, title: 'A waiting passenger gets priority.', detail: 'Hyperfleets redirects Car 48 to passenger Maya at Terminal B, instead of leaving it waiting for the delayed flight.', label: 'Car 48 → Terminal B', sub: 'Pick up Maya · revised route sent', dark: true },
-  { at: 8.5, title: 'The passenger cancels en route.', detail: 'Maya cancels before Car 48 arrives. The vehicle holds at the next junction; the cancelled route is released.', label: 'Maya cancelled the pickup', sub: 'Car 48 · stop assignment at next junction', dark: false },
-  { at: 10, title: 'Car 48 takes the next nearby pickup.', detail: 'Hyperfleets assigns Alex at the hotel. Watch Car 48 turn south, then east along Service Avenue.', label: 'Car 48 → Hotel pickup', sub: 'Pick up Alex · new route confirmed', dark: true },
-  { at: 13, title: 'Charging is coordinated alongside the pickup.', detail: 'Car 12 has 18% battery. Hyperfleets reserves Charger 02 while Car 48 continues toward Alex.', label: 'Car 12 · battery 18%', sub: 'Hyperfleets reserved Charger 02 · en route', dark: true },
-  { at: 17, title: 'Both vehicles reach their assignments.', detail: 'Car 48 arrives for Alex. Car 12 reaches its charger. The delayed flight remains scheduled for later.', label: 'Car 48 arrived · Alex boarding', sub: 'Hotel pickup complete · Car 12 charging', dark: false },
+  { at: 0, title: 'A collection enters the schedule.', detail: 'Order 204 is due for collection at Depot A. The load and delivery window are checked before assignment.', label: 'New collection · Depot A', sub: 'Order 204 · load ready at 14:00', dark: false },
+  { at: 1.5, title: 'Vehicle 48 gets the assignment.', detail: 'Vehicle 48 has space for the load and enough range to complete the route. Hyperfleets sends it to Depot A.', label: 'Hyperfleets → Vehicle 48', sub: 'Collect order 204 · route assigned', dark: true },
+  { at: 4, title: 'Loading is running late.', detail: 'Depot A reports a 25-minute delay. Vehicle 48 holds at the junction while the collection is rescheduled.', label: 'Order 204 delayed +25 min', sub: 'Depot A · loading not complete', dark: false },
+  { at: 5.5, title: 'Another collection fills the gap.', detail: 'Order 318 is ready at Depot B. Hyperfleets redirects Vehicle 48 there and keeps order 204 in the schedule.', label: 'Vehicle 48 → Depot B', sub: 'Collect order 318 · route updated', dark: true },
+  { at: 8.5, title: 'The customer cancels the order.', detail: 'Order 318 is cancelled before collection. Vehicle 48 holds at the next junction while dispatch checks the remaining work.', label: 'Order 318 cancelled', sub: 'Vehicle 48 · assignment released', dark: false },
+  { at: 10, title: 'A nearby collection is assigned.', detail: 'Order 426 is ready at the warehouse. Vehicle 48 turns onto Service Avenue to collect it within the agreed window.', label: 'Vehicle 48 → Warehouse', sub: 'Collect order 426 · route confirmed', dark: true },
+  { at: 13, title: 'A charging stop fits between jobs.', detail: 'Vehicle 12 has finished its route with 18% battery. Hyperfleets sends it to Charger 02 while Vehicle 48 continues its collection.', label: 'Vehicle 12 · battery 18%', sub: 'Charger 02 reserved · next stop', dark: true },
+  { at: 17, title: 'The collection reaches the loading bay.', detail: 'Vehicle 48 arrives for order 426. Vehicle 12 is charging, and the delayed Depot A collection remains scheduled for later.', label: 'Vehicle 48 · ready to load', sub: 'Order 426 · warehouse arrival', dark: false },
 ];
 
 function Car({ dark = false }: { dark?: boolean }) {
@@ -77,9 +77,9 @@ export function AdaptiveFleet() {
   }, [visible, paused, reduced]);
   const current = stages[stage];
   return <div ref={root} className="adaptive-fleet">
-    <div className="sim-heading"><span>AN ILLUSTRATED FLEET OPERATION</span><span>TERMINAL DISTRICT / 01</span></div>
+    <div className="sim-heading"><span>AN ILLUSTRATED LOGISTICS OPERATION</span><span>DEPOT DISTRICT / 01</span></div>
     <div className="sim-world">
-      <svg className="sim-map" viewBox="0 0 1200 650" role="img" aria-label="A street map showing Car 48 being redirected from a delayed flight to Terminal B, then to a hotel after a cancellation, Car 12 driving to Charger 02, and Car 31 continuing its existing route.">
+      <svg className="sim-map" viewBox="0 0 1200 650" role="img" aria-label="A logistics map showing Vehicle 48 reassigned after a loading delay and cancelled order, then arriving at a warehouse. Vehicle 12 goes to a charger while Vehicle 31 follows its route.">
         <defs>
           <pattern id="pencilHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="#999" strokeWidth=".65" opacity=".4"/></pattern>
           <linearGradient id="carSilver"><stop stopColor="#969997"/><stop offset=".22" stopColor="#fdfdfb"/><stop offset=".65" stopColor="#dedfdb"/><stop offset="1" stopColor="#7e8583"/></linearGradient>
@@ -92,18 +92,18 @@ export function AdaptiveFleet() {
         <g className="sim-road-surface">{roads.map((d,i)=><path d={d} key={i}/>)}</g>
         <g className="sim-road-markings">{roads.map((d,i)=><path d={d} key={i}/>)}</g>
         <g className="sim-crosswalks">{[400,670,1030].map(x=><g key={x}><path d={`M${x-43} 180v40M${x+43} 180v40M${x-43} 390v40M${x+43} 390v40`}/></g>)}</g>
-        <g className="sim-map-labels"><text x="170" y="185">TERMINAL DRIVE</text><text x="735" y="395">SERVICE AVENUE</text><text x="730" y="535">ENERGY LANE</text><text x="165" y="310">FLEET DEPOT</text><text x="735" y="310">TERMINAL A</text></g>
+        <g className="sim-map-labels"><text x="170" y="185">DEPOT ROAD</text><text x="735" y="395">SERVICE AVENUE</text><text x="730" y="535">ENERGY LANE</text><text x="165" y="310">FLEET DEPOT</text><text x="735" y="310">DEPOT A</text></g>
         <g className="sim-trees">{[120,180,240,300,740,800,860,920,980].map((x,i)=><g key={x} transform={`translate(${x} ${i<4?590:595})`}><circle r="10"/><path d="M-5 2 4-5M-3 6 6-3"/></g>)}</g>
         <g fill="none" stroke="none">{[dispatchLeg,redirectLeg,finalLeg,chargeRoute,throughRoute].map((d,i)=><path key={i} ref={el=>{paths.current[i]=el;}} d={d}/>)}</g>
         <path className="sim-assigned-route" d={stage < 3 ? pickupRoute : stage < 5 ? redirectLeg : finalLeg} opacity={stage>=1?1:0}/>
         <path className="sim-assigned-route sim-charge-route" d={chargeRoute} opacity={stage>=6?1:0}/>
-        <g transform={`translate(${stage < 3 ? '810 200' : stage < 5 ? '670 230' : '850 410'})`} className="sim-location"><circle r="19"/><circle r="5"/><path d="M0 21V42"/><text y="59" textAnchor="middle">{stage < 3 ? 'TERMINAL A' : stage < 5 ? 'TERMINAL B' : 'HOTEL PICKUP'}</text></g>
+        <g transform={`translate(${stage < 3 ? '810 200' : stage < 5 ? '670 230' : '850 410'})`} className="sim-location"><circle r="19"/><circle r="5"/><path d="M0 21V42"/><text y="59" textAnchor="middle">{stage < 3 ? 'DEPOT A' : stage < 5 ? 'DEPOT B' : 'WAREHOUSE'}</text></g>
         <g transform="translate(470 550)" className="sim-location"><rect x="-16" y="-18" width="32" height="36" rx="5"/><path d="M3-11-5 2h9L-2 12"/><text y="37" textAnchor="middle">CHARGER 02</text></g>
         <g transform="translate(525 302)" className="sim-logo"><circle r="25"/><image href="/icon.png" x="-17" y="-17" width="34" height="34"/><text x="0" y="45" textAnchor="middle">HYPERFLEETS</text></g>
         {[0,1,2].map((i)=><g key={i} ref={el=>{cars.current[i]=el;}} transform={`translate(${[150,990,85][i]} ${[410,410,90][i]})`}><Car dark={i===2}/></g>)}
       </svg>
       <div key={stage} className={`sim-callout sim-callout-${stage} ${current.dark ? 'sim-callout-dark' : ''}`} role="status"><span className="sim-callout-icon">{stage===7?'✓':current.dark?'↗':'!'}</span><div><strong>{current.label}</strong><span>{current.sub}</span></div></div>
-      <div className="sim-car-key"><span><i/>48 · {stage===7?'Alex boarding':stage===0?'Available':stage===2||stage===4?'Awaiting reassignment':stage<3?'To Terminal A':stage<5?'To Terminal B':'To hotel pickup'}</span><span><i/>12 · {stage===7?'Charging':stage>=6?'To Charger 02':'Finishing its job'}</span><span><i/>31 · On its existing route</span></div>
+      <div className="sim-car-key"><span><i/>48 · {stage===7?'Ready to load':stage===0?'Available':stage===2||stage===4?'Awaiting reassignment':stage<3?'To Depot A':stage<5?'To Depot B':'To warehouse'}</span><span><i/>12 · {stage===7?'Charging':stage>=6?'To Charger 02':'Finishing its job'}</span><span><i/>31 · On its existing route</span></div>
     </div>
     <div className="sim-caption"><div><span>0{stage+1} / 08 · ILLUSTRATIVE SCENARIO</span><h3>{current.title}</h3><p>{current.detail}</p></div><div className="sim-controls"><button onClick={()=>{elapsed.current=0;setPaused(false);}} aria-label="Replay simulation"><RotateCcw size={17}/></button><button disabled={reduced} onClick={()=>setPaused(v=>!v)} aria-label={paused?'Play simulation':'Pause simulation'}>{paused?<Play size={17}/>:<Pause size={17}/>}</button></div></div>
   </div>;

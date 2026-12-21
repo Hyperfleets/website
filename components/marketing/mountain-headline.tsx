@@ -68,5 +68,8 @@ export function MountainHeadline() {
     render();
     return()=>{disposed=true;observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);reduced.removeEventListener('change',schedule);};
   },[]);
-  return <h1 ref={ref} id="hero-title"><span style={{display: 'block'}}>We make autonomous<br />machines work together.</span></h1>;
+  return <h1 ref={ref} id="hero-title" aria-label="Operational intelligence for logistics and fleet operators.">
+    <span aria-hidden="true" style={{display: 'block'}}>Operational intelligence<br />
+      <span className="hero-audience"><span>for logistics.</span><span>for fleet operators.</span></span>
+    </span></h1>;
 }

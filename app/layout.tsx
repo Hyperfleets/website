@@ -16,12 +16,12 @@ const geistMono = Geist_Mono({
 const SITE_URL = 'https://hyperfleets.ai';
 const SITE_NAME = 'Hyperfleets';
 const SITE_DESCRIPTION =
-  'Hyperfleets builds the orchestration layer for autonomous fleets: software that decides what a fleet of autonomous machines should do next, above the autonomy stack.';
+  'Hyperfleets is building AI agents for freight intake, dispatch, shipment tracking and billing in your existing transportation management system.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Hyperfleets — We make autonomous machines work together.',
-  description: 'Software that makes machines smarter. A new chapter is taking shape at Hyperfleets. Coming soon.',
+  title: 'Hyperfleets — Operational intelligence for logistics and fleet operators.',
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: ['Hyperfleets', 'autonomous fleets', 'fleet orchestration', 'autonomous vehicles', 'fleet intelligence'],
   alternates: { canonical: '/' },
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     type: 'website',
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: 'Hyperfleets — We make autonomous machines work together.',
+    title: 'Hyperfleets — Operational intelligence for logistics and fleet operators.',
     description: SITE_DESCRIPTION,
     images: [{ url: '/hero-road-cars-v3.png', width: 1600, height: 900, alt: 'Hyperfleets' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hyperfleets — We make autonomous machines work together.',
+    title: 'Hyperfleets — Operational intelligence for logistics and fleet operators.',
     description: SITE_DESCRIPTION,
     images: ['/hero-road-cars-v3.png'],
   },
@@ -55,7 +55,7 @@ const structuredData = {
       logo: `${SITE_URL}/hyperfleets-logo.png`,
       email: 'founders@hyperfleets.ai',
       description: SITE_DESCRIPTION,
-      slogan: 'We make autonomous machines work together.',
+      slogan: 'Operational intelligence for logistics and fleet operators.',
       sameAs: ['https://github.com/Hyperfleets'],
       contactPoint: {
         '@type': 'ContactPoint',

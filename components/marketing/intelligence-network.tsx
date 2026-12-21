@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 
 const brands = [
-  {name:'Demand',x:130,y:105}, {name:'Fleet State',x:450,y:65}, {name:'Capacity',x:770,y:105},
-  {name:'Staging',x:130,y:415}, {name:'Charging',x:450,y:455}, {name:'Positioning',x:770,y:415},
+  {name:'Orders',x:130,y:105}, {name:'Vehicles',x:450,y:65}, {name:'Capacity',x:770,y:105},
+  {name:'Depots',x:130,y:415}, {name:'Charging',x:450,y:455}, {name:'Routes',x:770,y:415},
 ];
 const neurons = [[390,210],[440,185],[495,200],[530,250],[490,305],[430,325],[375,285],[350,240],[445,250],[475,260]];
 export function IntelligenceNetwork() {
@@ -20,12 +20,12 @@ export function IntelligenceNetwork() {
     return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
   return <section ref={section} id="network" className="section intelligence-section" aria-labelledby="intelligence-title">
-    <div className="section-label"><span>04 / How decisions connect</span><span>One system, fed by the whole operation</span></div>
-    <div className="section-heading"><h2 id="intelligence-title"><span className="intelligence-highlight">See what the whole fleet needs next.</span></h2><p>Demand rises. Batteries run low. Vehicles drift out of position. Hyperfleets reads those changes together and decides what should happen next.</p></div>
+    <div className="section-label"><span>04 / How decisions connect</span><span>Context for each operational decision</span></div>
+    <div className="section-heading"><h2 id="intelligence-title"><span className="intelligence-highlight">See how one change affects the rest.</span></h2><p>A late load affects the vehicle waiting for it, the next pickup and the delivery promise. Connect those details before deciding what to change.</p></div>
     <figure className="neural-figure">
       <svg className="neural-desktop" viewBox="0 0 900 530" role="img" aria-labelledby="neural-title neural-description">
         <title id="neural-title">Hyperfleets orchestration intelligence</title>
-        <desc id="neural-description">Demand, fleet state, capacity, staging, charging, and positioning connect through Hyperfleets orchestration intelligence.</desc>
+        <desc id="neural-description">Orders, vehicles, capacity, depots, charging, and routes connect through Hyperfleets orchestration intelligence.</desc>
         <defs>
           <radialGradient id="neural-glow"><stop stopColor="#dce0e5" stopOpacity=".5"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
           <mask id="neural-wire-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="530">
@@ -51,7 +51,7 @@ export function IntelligenceNetwork() {
       </svg>
       <svg className="neural-mobile" viewBox="0 0 390 640" role="img" aria-labelledby="neural-mobile-title neural-mobile-description">
         <title id="neural-mobile-title">The signals behind each Hyperfleets decision</title>
-        <desc id="neural-mobile-description">Demand, fleet state, capacity, staging, charging, and positioning feed a connected Hyperfleets decision network.</desc>
+        <desc id="neural-mobile-description">Orders, vehicles, capacity, depots, charging, and routes feed a connected Hyperfleets decision network.</desc>
         <defs>
           <radialGradient id="mobile-neural-glow"><stop stopColor="#d6dbe0" stopOpacity=".7"/><stop offset="1" stopColor="#f4f4f2" stopOpacity="0"/></radialGradient>
         </defs>
@@ -72,12 +72,12 @@ export function IntelligenceNetwork() {
         <circle cx="195" cy="316" r="43" fill="#000"/>
         <image href="/icon.png" x="163" y="284" width="64" height="64"/>
         <g className="mobile-network-labels" textAnchor="middle" fill="#24211f" fontSize="21" fontWeight="500">
-          <text x="58" y="61">Demand</text>
-          <text x="300" y="59">Fleet state</text>
+          <text x="58" y="61">Orders</text>
+          <text x="300" y="59">Vehicles</text>
           <text x="62" y="221">Capacity</text>
-          <text x="321" y="227">Staging</text>
+          <text x="321" y="227">Depots</text>
           <text x="65" y="525">Charging</text>
-          <text x="310" y="535">Positioning</text>
+          <text x="310" y="535">Routes</text>
         </g>
       </svg>
       <figcaption>Live demand and fleet state in. Clear vehicle assignments out.</figcaption>
