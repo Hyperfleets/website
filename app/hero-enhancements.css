@@ -275,3 +275,9 @@ body:has(.phone-menu[open]) {overflow:hidden}
    100% {opacity:1;translate:0 0}
  }
 }
+
+/* The truck sits on the same charcoal as the rest of the site. Screen blending turns the photo's black into the background. */
+.headlight-reveal,.headlight-sticky { background:var(--background); }
+.headlight-sticky .headlight-scene { mix-blend-mode:screen; }
+.car-vignette { background:linear-gradient(180deg,var(--background),transparent 28%,transparent 68%,var(--background) 96%); }
+.headlight-copy { text-shadow:none; }

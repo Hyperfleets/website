@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Check, TriangleAlert } from 'lucide-react';
+import { ArrowRight, Check, Mail as MailIcon, Truck, TriangleAlert, X } from 'lucide-react';
 import { Portrait } from './workforce';
 import './product-showcase.css';
+
+const names = ['Ava', 'Zayn', 'Cara', 'Michael'];
 
 type Item = { title: string; copy: string; page: string; screen: ReactNode };
 
@@ -99,25 +101,27 @@ const dashboard: Item[] = [
   },
   {
     title: 'Ask about any load',
-    copy: 'Ask in plain English. The answer comes from your own orders, trucks and invoices.',
+    copy: 'Ask in plain English and see what gets checked. The answer comes from your own orders, trucks and emails.',
     page: 'Ask',
     screen: (
-      <div className="ps-chat">
+      <div className="ps-chat" data-agent={2}>
         <p className="ps-question">Will the Atlanta load make it on time?</p>
-        <div className="ps-who" data-agent={2}>
-          <Portrait index={2} />
-          <b>Cara</b>
+        <ol className="ps-work">
+          <li>
+            <Ok />
+            <p>Checking the truck <span className="ps-tile"><Truck size={14} /></span> and emails <span className="ps-tile"><MailIcon size={14} /></span></p>
+            <ul>
+              <li><ArrowRight size={14} />Opening PO 77314 in your TMS</li>
+              <li><ArrowRight size={14} />Finding truck 214 on GPS</li>
+              <li><ArrowRight size={14} />Reading the receiver’s email</li>
+            </ul>
+          </li>
+          <li><Ok /><p>Comparing the arrival with the delivery window</p></li>
+        </ol>
+        <div className="ps-answer">
+          <div className="ps-who"><Portrait index={2} /><b>Cara</b></div>
+          <p>Yes. Marcus is on schedule for 2:30 PM, the trailer is at −2°F and the receiver has confirmed.</p>
         </div>
-        <p>Yes. Marcus left Lebanon with all 22 pallets, and the receiver is expecting him at 2:30 PM.</p>
-        <table>
-          <tbody>
-            <tr><th scope="row">Order</th><td>PO 77314</td></tr>
-            <tr><th scope="row">Truck</th><td>214, Marcus</td></tr>
-            <tr><th scope="row">Trailer</th><td>−2°F, on target</td></tr>
-            <tr><th scope="row">Arrival</th><td>2:30 PM, confirmed</td></tr>
-          </tbody>
-        </table>
-        <p className="ps-question">Tell Dana it’s on schedule.</p>
         <div className="ps-approve">
           <div><b>Email Dana the arrival time</b><span>Sends after you confirm</span></div>
           <span className="ps-button">Confirm</span>
@@ -224,6 +228,105 @@ const agents: Item[] = [
   },
 ];
 
+const memory: Item[] = [
+  {
+    title: 'Each customer’s way of working',
+    copy: 'Notes your best dispatcher keeps in their head, written down once and followed every time.',
+    page: 'Memory',
+    screen: (
+      <div className="ps-card ps-memory">
+        <h4>Customer rules</h4>
+        <table>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Customer</th><th scope="col">Used by</th></tr></thead>
+          <tbody>
+            {([
+              ['Call 30 minutes before arrival', 'Harpeth Valley', 2],
+              ['No pickups after 3 PM on Fridays', 'Music Row Supply', 0],
+              ['Tarp every lumber load', 'Tri-State Building', 1],
+              ['Attach the signed receipt', 'Delta Produce', 3],
+              ['Always ask for a PO number', 'Everyone', 0],
+            ] as [string, string, number][]).map(([rule, customer, agent]) => (
+              <tr key={rule}>
+                <td><span>{rule}</span></td>
+                <td>{customer}</td>
+                <td data-agent={agent}><Portrait index={agent} /><span className="sr-only">{names[agent]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ),
+  },
+  {
+    title: 'Corrections become rules',
+    copy: 'Turn down a suggestion and say why. You choose whether the agents follow it next time.',
+    page: 'Memory',
+    screen: (
+      <div className="ps-chat" data-agent={1}>
+        <div className="ps-card">
+          <div className="ps-who"><Portrait index={1} /><b>Zayn suggested Ray, truck 198</b><span className="is-off">Turned down</span></div>
+        </div>
+        <p className="ps-question">Dana wants the same driver every week. Send Marcus.</p>
+        <ol className="ps-work">
+          <li><Ok /><p>Marcus is assigned to PO 77314</p></li>
+          <li><Ok /><p>Your reason is saved as a suggested rule</p></li>
+        </ol>
+        <div className="ps-card">
+          <small>Suggested rule</small>
+          <h4>Give Dana’s weekly loads to Marcus when he’s free.</h4>
+          <div className="ps-approve">
+            <div><b>Follow this from now on?</b><span>You can turn it off anytime</span></div>
+            <span className="ps-button">Turn on</span>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+];
+
+const checks = [
+  {
+    title: 'Limits the AI can’t override',
+    copy: 'Trailer type, driving hours and weight are checked by software, not left to the AI’s judgment.',
+    screen: (
+      <div className="ps-mini">
+        <h4>Trucks for PO 77314</h4>
+        <ul>
+          <li><span className="ps-ok is-no" aria-hidden="true"><X size={12} strokeWidth={3} /></span>Truck 220<span>Wrong trailer</span></li>
+          <li><span className="ps-ok is-no" aria-hidden="true"><X size={12} strokeWidth={3} /></span>Truck 205<span>Not enough hours</span></li>
+          <li className="is-pick"><Ok />Truck 214<span>Fits</span></li>
+        </ul>
+      </div>
+    ),
+  },
+  {
+    title: 'Every step on record',
+    copy: 'Open any load to see what came in, what each agent did and who approved it.',
+    screen: (
+      <div className="ps-mini">
+        <h4>Recording, PO 77314</h4>
+        <ol>
+          <li><time>7:02</time>Email from Dana</li>
+          <li><time>7:03</time>Ava entered the order</li>
+          <li><time>7:04</time>Zayn suggested truck 214</li>
+          <li><time>7:15</time>You approved it</li>
+        </ol>
+      </div>
+    ),
+  },
+  {
+    title: 'Step in whenever you want',
+    copy: 'Approve every action, or let routine ones run and only see what needs a decision.',
+    screen: (
+      <div className="ps-stack">
+        <p><Ok />Receipt received</p>
+        <p><TriangleAlert size={17} />Pallet count doesn’t match</p>
+        <div><b>Needs you</b><span>The receipt shows 21 pallets, not 22</span><div><span>Ask Dana</span><span>Bill for 21</span></div></div>
+      </div>
+    ),
+  },
+];
+
 const SECONDS = 7;
 
 function Showcase({ id, title, items, flip }: { id: string; title: string; items: Item[]; flip?: boolean }) {
@@ -288,6 +391,15 @@ export function ProductShowcase() {
     <section id="product" className="section product-showcase" aria-label="The product">
       <Showcase id="product-dashboard" title="Know what needs you before it’s late." items={dashboard} />
       <Showcase id="product-agents" title="The routine work, done and on the record." items={agents} flip />
+      <Showcase id="product-memory" title="It works the way your team works." items={memory} />
+      <div className="ps-checks">
+        <h2>Careful where it counts.</h2>
+        <ul>
+          {checks.map(({ title, copy, screen }) => (
+            <li key={title}><div className="ps-stage">{screen}</div><h3>{title}</h3><p>{copy}</p></li>
+          ))}
+        </ul>
+      </div>
       <p className="ps-note">Screens show an example load.</p>
     </section>
   );
