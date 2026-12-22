@@ -8,7 +8,8 @@ import { RevealEffects } from '@/components/marketing/reveal';
 import { SmoothScroll } from '@/components/marketing/smooth-scroll';
 import { HeadlightReveal } from '@/components/marketing/headlight-reveal';
 import { IntelligenceNetwork } from '@/components/marketing/intelligence-network';
-import { MobileNavigation } from '@/components/marketing/mobile-navigation';
+import { SiteFooter } from '@/components/marketing/site-footer';
+import { SiteNav } from '@/components/marketing/site-nav';
 import { AdaptiveFleet } from '@/components/marketing/adaptive-fleet';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 
@@ -25,11 +26,7 @@ export default function Home() {
         </div>
         <div className="hero-grain" aria-hidden="true" />
         <div className="hero-shade" />
-        <header className="navigation">
-          <a href="#top" className="brand" aria-label="Hyperfleets home"><img src="/hyperfleets-nav-logo.webp" alt="Hyperfleets" /></a>
-          <nav aria-label="Main navigation"><a href="#vision">Our vision</a><a href="#network">Our intelligence</a><a href="#approach">Our approach <ArrowUpRight size={15}/></a></nav>
-          <MobileNavigation />
-        </header>
+        <SiteNav />
         <div className="hero-topline"><span className="eyebrow">For brokers and trucking teams.</span><span className="hero-index">Coming soon</span></div>
         <div className="hero-distant-title"><MountainHeadline /></div>
         <div className="hero-copy"><Film /><p>Four AI agents handle load requests, dispatch, tracking and billing inside your existing transportation management system.</p><a className="pill" href="#workforce" aria-label="Meet the team">
@@ -103,17 +100,7 @@ export default function Home() {
           <article><span>03</span><h3>Keep people in charge of exceptions.</h3><p>When information is missing or no assignment meets the rules, bring the issue to the team. Show what changed, what was checked and what needs a decision.</p></article>
         </div>
       </section>
-      <footer className="footer-wrap">
-        <div className="footer-card">
-          <div className="footer-lead"><a href="#top" className="footer-brand" aria-label="Hyperfleets home"><img loading="lazy" src="/hyperfleets-logo.webp" alt="hyperfleets.ai"/></a><p>Connecting logistics systems to the work that follows.</p></div>
-          <div className="footer-links">
-            <div><strong>Explore</strong><a href="#network">In development</a><a href="#vision">The orchestration layer</a><a href="#network">System architecture</a><a href="#owner-controls">Capabilities</a></div>
-            <div><strong>System</strong><a href="#network">Orchestration intelligence</a><a href="#owner-controls">Operational decisions</a><a href="#approach">Initial focus</a></div>
-            <div><strong>Principles</strong><span>Autonomy-stack independent</span><span>Your operating rules</span><span>Routine work automated</span></div>
-          </div>
-          <div className="footer-bottom"><span>© 2026 Hyperfleets. All rights reserved.</span><a className="footer-contact" href="mailto:founders@hyperfleets.ai">founders@hyperfleets.ai</a><a className="back-top" href="#top">Back to top <ArrowUpRight size={18}/></a></div>
-        </div>
-      </footer>
+      <SiteFooter />
       </div>
     </main>
   );

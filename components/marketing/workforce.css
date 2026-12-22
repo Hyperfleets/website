@@ -167,3 +167,5 @@
  .agent-stack .dashboard-landscape {padding:16px 8px}
  .load-sheet {padding:11px}
 }
+.crew-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-weight:500}
+.crew-more:hover{text-decoration:underline;text-underline-offset:4px}

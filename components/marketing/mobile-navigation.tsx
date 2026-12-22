@@ -2,14 +2,17 @@
 
 import { useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
+import { agents } from './agents';
+import { Portrait } from './workforce';
 
 const links = [
-  ['Meet the team', '#workforce'],
-  ['Agent dashboards', '#agent-preview'],
-  ['How it works', '#owner-controls'],
-  ['Our vision', '#vision'],
-  ['Our intelligence', '#network'],
-  ['Our approach', '#approach'],
+  ['Products', '/products'],
+  ['Meet the team', '/#workforce'],
+  ['Agent dashboards', '/#agent-preview'],
+  ['How it works', '/#owner-controls'],
+  ['Our vision', '/#vision'],
+  ['Our intelligence', '/#network'],
+  ['Our approach', '/#approach'],
 ];
 
 export function MobileNavigation() {
@@ -27,6 +30,9 @@ export function MobileNavigation() {
             <button type="button" aria-label="Close navigation" onClick={() => menu.current?.close()}><X size={20}/></button>
           </div>
           <nav>
+            <div className="phone-agents">
+              {agents.map(({ slug, name }, i) => <a key={slug} href={`/products/${slug}`}><Portrait index={i}/>{name}</a>)}
+            </div>
             {links.map(([label, href]) => <a key={href} href={href} onClick={() => menu.current?.close()}>
               {label}<ArrowUpRight size={19}/>
             </a>)}
