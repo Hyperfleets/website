@@ -1,6 +1,7 @@
 import { AgentPreview, Portrait, Workforce } from '@/components/marketing/workforce';
 import { MountainHeadline } from '@/components/marketing/mountain-headline';
 import { FeatureStory, Film } from '@/components/marketing/feature-story';
+import { ProductShowcase } from '@/components/marketing/product-showcase';
 import { RevealEffects } from '@/components/marketing/reveal';
 import { SmoothScroll } from '@/components/marketing/smooth-scroll';
 import { HeadlightReveal } from '@/components/marketing/headlight-reveal';
@@ -56,6 +57,7 @@ export default function Home() {
         <p className="belief-boundary">From an incoming request to an assigned job, without re-entering the same details.</p>
       </section>
       <FeatureStory />
+      <ProductShowcase />
       <HeadlightReveal />
       <div className="light-zone">
       <section className="section capability-bento" aria-labelledby="system-at-work-title">
