@@ -3,6 +3,7 @@ import { MountainHeadline } from '@/components/marketing/mountain-headline';
 import { FeatureStory, Film } from '@/components/marketing/feature-story';
 import { ProductShowcase } from '@/components/marketing/product-showcase';
 import { Integrations } from '@/components/marketing/integrations';
+import { Orchestration } from '@/components/marketing/orchestration';
 import { RevealEffects } from '@/components/marketing/reveal';
 import { SmoothScroll } from '@/components/marketing/smooth-scroll';
 import { HeadlightReveal } from '@/components/marketing/headlight-reveal';
@@ -44,19 +45,7 @@ export default function Home() {
       </div>
       <Workforce />
       <AgentPreview />
-      <section id="vision" className="section vision">
-        <div className="section-label"><span>01 / The orchestration layer</span><span>Connect systems. Put decisions to work.</span></div>
-        <div className="belief-intro">
-          <h2><span className="belief-primary">Your systems hold the details.</span><span>Hyperfleets puts them to work.</span></h2>
-          <p className="belief-lead">We’re building Hyperfleets to connect the systems you already use, understand what’s happening across the operation, decide what comes next and carry out routine work automatically.</p>
-        </div>
-        <div className="belief-grid">
-          <article><span>01</span><h3>Bring the operation into view.</h3><p>Connect order, warehouse and fleet information so dispatch can see what is ready, what is available and what has changed.</p></article>
-          <article><span>02</span><h3>Decide what should happen next.</h3><p>Check delivery commitments, vehicle capacity and your operating rules before choosing the next assignment.</p></article>
-          <article><span>03</span><h3>Carry out the routine work.</h3><p>Send assignments, update schedules and keep job status current. Bring exceptions to the team with the details needed to act.</p></article>
-        </div>
-        <p className="belief-boundary">From an incoming request to an assigned job, without re-entering the same details.</p>
-      </section>
+      <Orchestration />
       <FeatureStory />
       <ProductShowcase />
       <Integrations />

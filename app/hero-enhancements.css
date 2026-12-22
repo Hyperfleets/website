@@ -22,16 +22,11 @@
 .headlight-sticky{container-type:size}
 .headlight-scene{position:absolute;left:50%;top:58%;width:max(100cqw,177.68cqh);aspect-ratio:1672 / 941;transform:translate(-50%,-58%) scale(calc(1.045 - var(--reveal) * .045));transition:transform .08s linear}
 .headlight-scene>img{display:block;width:100%;height:100%;filter:brightness(calc(.22 + var(--reveal) * .55)) contrast(1.1);transition:filter .08s linear}
-.headlight-scene .headlight{top:53.4%;width:11%;height:3.6%;filter:blur(4px);transform:translate(-50%,-50%);transform-origin:center;background:radial-gradient(ellipse,rgba(255,253,234,1) 0 9%,rgba(255,248,209,.85) 23%,rgba(234,242,255,.25) 48%,transparent 72%)}
-.headlight-scene .headlight-left{left:27.5%;right:auto;transform:translate(-50%,-50%) rotate(9deg)}
-.headlight-scene .headlight-right{left:72.5%;right:auto;transform:translate(-50%,-50%) rotate(-9deg)}
 @media(max-width:800px){.headlight-scene{width:160cqw;top:58%}}
 @media(prefers-reduced-motion:reduce){.headlight-scene,.headlight-scene>img{transition:none}}
 html.inertial-scroll{scroll-behavior:auto}
 
 /* Scroll builds a brighter lamp core and a wider pool of light. */
-.headlight-scene .headlight{opacity:clamp(0,calc(var(--lights) * 1.4),.9);background:radial-gradient(ellipse,#fff 0 28%,rgba(255,255,255,.9) 43%,rgba(238,246,255,.25) 62%,transparent 78%);filter:blur(2px) brightness(calc(1 + var(--lights) * .5));box-shadow:0 0 12px rgba(255,255,255,calc(var(--lights) * .65)),0 0 calc(15px + var(--lights) * 22px) rgba(235,245,255,calc(var(--lights) * .45));border-radius:50%}
-.headlight-scene .headlight::after{opacity:calc(var(--lights) * .65);transform:scale(calc(1 + var(--lights) * .4));background:radial-gradient(ellipse,rgba(255,255,255,.45),rgba(224,240,255,.1) 35%,transparent 68%)}
 .intelligence-highlight{background:#f3e9a3;color:#171413;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .035em}
 .neural-branches{stroke:#929ba6;stroke-width:2.5;stroke-dasharray:1 6;stroke-linecap:round}
 .neural-current{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:20 80;animation:wire-current 3.8s linear infinite;filter:drop-shadow(0 0 3px #fff)}
@@ -191,9 +186,6 @@ body:has(.film-dialog[open]) { overflow:hidden }
 .film-dialog button { position:absolute; right:14px; top:14px; background:#000b; color:white; border-radius:50%; padding:9px; cursor:pointer }
 .film-dialog video { width:100%; aspect-ratio:16/9; display:block }
 .headlight-sticky .headlight-scene { width:min(158cqw,132cqh); top:63%; transform:translate(-50%,-50%) scale(calc(.9 + var(--lights)*.14)); mask-image:linear-gradient(transparent,#000 25%,#000 85%,transparent) }
-.headlight-scene .headlight { top:68.5%; width:9%; height:2.8%; opacity:var(--lights); box-shadow:0 0 55px 8px #badcff66; border-radius:50% }
-.headlight-scene .headlight-left { left:31.7% }
-.headlight-scene .headlight-right { left:68.3% }
 .headlight-copy { top:8%; text-shadow:0 2px 14px black }
 .headlight-copy h2 { font-size:clamp(36px,min(6.3vw,8vh),96px) }
 .headlight-copy p { color:#ddd }
@@ -276,8 +268,27 @@ body:has(.phone-menu[open]) {overflow:hidden}
  }
 }
 
-/* The truck sits on the same charcoal as the rest of the site. Screen blending turns the photo's black into the background. */
+/* The truck sits on the same charcoal as the rest of the site. Screen blending turns the photo's black into the background.
+   --roof and --lights go from 0 to 1 as you scroll (headlight-reveal.tsx). */
 .headlight-reveal,.headlight-sticky { background:var(--background); }
-.headlight-sticky .headlight-scene { mix-blend-mode:screen; }
-.car-vignette { background:linear-gradient(180deg,var(--background),transparent 28%,transparent 68%,var(--background) 96%); }
-.headlight-copy { text-shadow:none; }
+.headlight-reveal { height:245vh; }
+.headlight-sticky .headlight-scene,.truck-glow { position:absolute; left:50%; top:72%; width:min(150cqw,128cqh); aspect-ratio:1672/941; transform:translate(-50%,-50%) scale(calc(.97 + var(--lights,0)*.05)); }
+.headlight-sticky .headlight-scene { mix-blend-mode:screen; mask-image:linear-gradient(#000 82%,transparent); }
+.headlight-scene>img { position:absolute; inset:0; filter:brightness(calc(1.15 + var(--lights,0)*.55)); transition:none; }
+.headlight-scene>.truck-roof { opacity:var(--roof,0); clip-path:inset(14% 30% 80% 30%); }
+.headlight-scene>.truck-lamps { opacity:var(--lights,0); clip-path:inset(61% 24% 27% 24%); filter:brightness(1.7); }
+.truck-glow i { position:absolute; opacity:var(--lights,0); }
+.truck-glow .lamp { top:68%; width:44%; aspect-ratio:1; translate:-50% -50%; background:radial-gradient(closest-side,rgb(232 242 255/.75),rgb(200 222 255/.3) 14%,rgb(180 208 255/.1) 40%,rgb(180 208 255/0)); }
+.truck-glow .lamp::after { content:""; position:absolute; left:-22%; right:-22%; top:49%; height:2%; background:radial-gradient(closest-side,rgb(240 247 255/.95),rgb(200 222 255/.25) 45%,rgb(200 222 255/0)); filter:blur(2px); }
+.truck-glow .lamp-left { left:31.8%; }
+.truck-glow .lamp-right { left:68.2%; }
+.truck-glow .lamp-floor { left:-12%; right:-12%; top:82%; height:42%; background:radial-gradient(closest-side,rgb(205 224 255/.26),rgb(205 224 255/0)); }
+.headlight-copy { top:7%; opacity:1; text-shadow:none; }
+.headlight-copy h2 { font-size:clamp(36px,min(5.6vw,7.4vh),84px); margin:22px 0 16px; line-height:1; }
+@media(min-width:801px){.headlight-sticky .reveal-arrow { display:none; }}
+@media(max-width:800px){
+ .headlight-reveal { height:215svh; }
+ .headlight-sticky .headlight-scene,.truck-glow { top:66%; width:min(170cqw,112cqh); }
+ .headlight-copy h2 { font-size:clamp(32px,9.5vw,52px); }
+}
+@media(prefers-reduced-motion:reduce){.headlight-reveal { height:145vh; }}
