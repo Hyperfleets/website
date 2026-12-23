@@ -7,6 +7,11 @@ Hyperfleets is an early-stage company. The public site is a preview; more detail
 ## Site
 
 - [Home](https://hyperfleets.ai): Company overview, vision, and approach.
+- [Products](https://hyperfleets.ai/products): Four AI agents in development that work on top of a carrier's existing TMS.
+- [Ava](https://hyperfleets.ai/products/ava): Intake. Takes load requests and enters them in the TMS.
+- [Zayn](https://hyperfleets.ai/products/zayn): Dispatch. Recommends a driver for a person to approve.
+- [Cara](https://hyperfleets.ai/products/cara): Tracking. Follows deliveries and shares new arrival times.
+- [Michael](https://hyperfleets.ai/products/michael): Billing. Checks paperwork and prepares the invoice.
 
 ## Contact
 

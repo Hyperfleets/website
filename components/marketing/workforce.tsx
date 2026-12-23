@@ -57,7 +57,7 @@ export function Workforce() {
    </div>
    <div id="crew-profile" aria-live="polite" aria-atomic="true">
      <article key={agent.name}>
-       <div><h3>{agent.name} · {agent.role} agent</h3><p>{agent.description}</p></div>
+       <div><h3>{agent.name} · {agent.role} agent</h3><p>{agent.description}</p><a className="crew-more" href={'/products/'+agent.name.toLowerCase()}>See {agent.name} at work <ArrowRight size={16}/></a></div>
        <blockquote><small>Example load 426 · {agent.step}</small>“{agent.example}”</blockquote>
      </article>
    </div>
