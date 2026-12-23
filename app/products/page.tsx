@@ -7,25 +7,25 @@ import { Workflow } from '@/components/marketing/workflow';
 import '@/components/marketing/products.css';
 
 const title = 'Products | Hyperfleets';
-const description = 'Four AI agents that work on top of your TMS. Ava takes the call, Zayn finds the driver, Cara follows the truck and Michael prepares the bill.';
+const description = 'Four AI agents that work on top of your TMS. Ava enters the load, Zayn finds the driver, Cara follows the truck and Michael prepares the bill.';
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/products' },
-  openGraph: { type: 'website', siteName: 'Hyperfleets', url: '/products', title, description, images: [{ url: '/products/ava.jpg', width: 1600, height: 1000, alt: 'Ava working in a TMS' }] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/products/ava.jpg'] },
+  openGraph: { type: 'website', siteName: 'Hyperfleets', url: '/products', title, description, images: [{ url: '/products/ava-share.jpg', width: 1600, height: 1000, alt: 'Ava working in a TMS' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/products/ava-share.jpg'] },
 };
 
 const copy = [
-  'Dana calls for a truck. Ava enters the load and asks for the one detail that’s missing.',
-  'Zayn compares twelve drivers and recommends Marcus. You approve.',
-  'Traffic adds 20 minutes. Cara clears the new time and tells everyone.',
-  'Michael matches the receipt, flags a $75 charge and prepares the invoice.',
+  'Dana emails for a truck. Ava asks for the one detail that’s missing and enters the order.',
+  'Zayn checks 20 trucks and recommends Sofia. You approve.',
+  'A blown tire adds 2.5 hours. Cara tells the customer and brings it to you.',
+  'Michael reads the receipt, flags two missing pallets and prepares the invoice.',
 ];
 
-const steps: Step[] = agents.map(({ slug, name, role }, i) => ({
-  slug, at: 0, end: 17, title: `${name}, ${role.toLowerCase()}`, copy: copy[i], href: `/products/${slug}`, link: `Meet ${name}`,
+const steps: Step[] = agents.map(({ slug, name, role, steps: own }, i) => ({
+  slug, at: 0, end: own[own.length - 1].end, title: `${name}, ${role.toLowerCase()}`, copy: copy[i], href: `/products/${slug}`, link: `Meet ${name}`,
 }));
 
 export default function Products() {
@@ -37,7 +37,7 @@ export default function Products() {
       <div className="product-head">
         <h1>Four agents, working on top of your TMS.</h1>
         <div>
-          <p>Follow one load from the first call to the invoice. Each agent does a part of the job and hands it to the next.</p>
+          <p>Follow one load from the first email to the invoice. Each agent does a part of the job and hands it to the next.</p>
           <a className="product-cta" href="mailto:founders@hyperfleets.ai">Talk to us</a>
           <span>Coming soon</span>
         </div>
@@ -47,7 +47,7 @@ export default function Products() {
       </section>
       <section className="product-close">
         <h2>Handle more freight with the same team.</h2>
-        <p>Your team keeps its TMS, its rules and the final say. The agents take the calls, checks, updates and paperwork in between.</p>
+        <p>Your team keeps its TMS, its rules and the final say. The agents take the emails, checks, updates and paperwork in between.</p>
       </section>
       <div className="product-foot"><SiteFooter /></div>
     </main>

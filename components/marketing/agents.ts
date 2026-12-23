@@ -12,7 +12,7 @@ export type Agent = {
   steps: Step[];
   alone: string[];
   yours: string[];
-  decision: { title: string; facts: [string, string][]; options: { label: string; result: string }[] };
+  card: { alt: string; height: number };
   handoff: string;
   passes: string;
   questions: [string, string][];
@@ -26,7 +26,7 @@ const tms: [string, string] = [
 ];
 const ready = (name: string): [string, string] => [
   `Can we use ${name} today?`,
-  'Not yet. Hyperfleets is still in development, and the video on this page uses sample data. Email us if you’d like to try it early or help shape it.',
+  'Not yet. Hyperfleets is still in development, and the video on this page was recorded with sample data. Email us if you’d like to try it early or help shape it.',
 ];
 
 export const agents: Agent[] = [
@@ -34,29 +34,22 @@ export const agents: Agent[] = [
     slug: 'ava',
     name: 'Ava',
     role: 'Intake',
-    menu: 'Takes the call and enters the load',
-    headline: 'Ava takes the call and enters the load.',
-    intro: 'She answers the phone, reads load requests and asks for anything that’s missing. The finished load goes straight into your TMS.',
+    menu: 'Reads the request, enters the load',
+    headline: 'Ava reads the request and enters the load.',
+    intro: 'She reads load requests from your customers’ emails and asks for anything that’s missing. The finished load goes straight into your TMS.',
     steps: [
-      step('ava', 0, 4, 'Listens to the customer', 'Dana calls for a truck and says it the way she always does.'),
-      step('ava', 4, 8.5, 'Fills in the load', 'Pickup, delivery, freight and trailer go into your TMS. The rate comes from Dana’s contract.'),
-      step('ava', 8.5, 12.8, 'Asks for what’s missing', 'There’s no dock number, so Ava asks before the call ends.'),
-      step('ava', 12.8, 17, 'Saves and confirms', 'The load is ready for dispatch and Dana has it in writing.'),
+      step('ava', 0, 4.4, 'Gets the request', 'Dana emails for a truck, in plain words.'),
+      step('ava', 4.4, 9.6, 'Reads it and replies', 'Ava spots that the weight is missing and asks for it.'),
+      step('ava', 9.6, 14.4, 'Gets the answer', 'Dana sends the weight and the PO number.'),
+      step('ava', 14.4, 26.8, 'Enters the order', 'Order 1048207 is in the TMS, ready for Zayn, and Dana has a confirmation.'),
     ],
-    alone: ['Answers calls and reads load emails', 'Creates the load in your TMS', 'Asks the customer for missing details', 'Sends the confirmation'],
-    yours: ['Taking on a new customer', 'A price that isn’t in the contract', 'Freight you don’t usually haul'],
-    decision: {
-      title: 'New customer wants a truck on Friday',
-      facts: [['Customer', 'Cedar Lane Bakery'], ['Trip', 'Nashville to Louisville'], ['Why Ava stopped', 'No contract on file']],
-      options: [
-        { label: 'Send a quote', result: 'Ava replies with your price and holds the load until they accept.' },
-        { label: 'Not this time', result: 'Ava lets Cedar Lane know you can’t take it this week.' },
-      ],
-    },
+    alone: ['Reads load emails', 'Creates the load in your TMS', 'Asks the customer for missing details', 'Sends the confirmation'],
+    yours: ['Taking on a new customer', 'A rate below your floor', 'Freight you don’t usually haul'],
+    card: { height: 280, alt: 'Ava asks whether to book a Nashville to Chicago load, because the $500 offer is $1.07 a mile and the floor is $2.00. Buttons: Book it, Decline.' },
     handoff: 'Answers the request',
     passes: 'A complete load',
     questions: [
-      ['What if the customer leaves something out?', 'Ava asks for it on the call or replies to the email. The missing field stays marked in the load until there’s an answer.'],
+      ['What if the customer leaves something out?', 'Ava replies and asks for it. The load isn’t booked until there’s an answer.'],
       ['What if she isn’t sure what they meant?', 'She doesn’t guess. The request goes to your team with the original message and the part that’s unclear.'],
       tms,
       ready('Ava'),
@@ -70,21 +63,14 @@ export const agents: Agent[] = [
     headline: 'Zayn finds the driver who can make it.',
     intro: 'He checks every driver’s hours, trailer and distance, then recommends one and shows you why. Nothing is booked until you approve.',
     steps: [
-      step('zayn', 0, 6.2, 'Checks every driver', 'Hours left and trailer type rule out eight of the twelve.'),
-      step('zayn', 6.2, 10.9, 'Compares arrival times', 'Ray is closer, but rush hour would make him slower than Marcus.'),
-      step('zayn', 10.9, 13.4, 'Asks for your OK', 'You see the pick and the reason, then approve it.'),
-      step('zayn', 13.4, 17, 'Tells the driver', 'Marcus gets the pickup details and confirms.'),
+      step('zayn', 0, 3, 'Picks up the new order', 'Order 1048207 needs a refrigerated truck in Lebanon by Thursday at 8 AM.'),
+      step('zayn', 3, 5.5, 'Checks every truck', 'He goes through all 20 for trailer, location and driving hours.'),
+      step('zayn', 5.5, 12.5, 'Explains the pick', 'Sofia Ramirez in truck 226. The 14 trucks he ruled out each have a reason.'),
+      step('zayn', 12.5, 20.5, 'Waits for your OK', 'You press Preassign. The order goes to Sofia, who accepts.'),
     ],
     alone: ['Checks hours, trailers and locations', 'Compares real arrival times', 'Prepares the driver’s instructions', 'Updates dispatch once you approve'],
     yours: ['Which driver gets the load', 'Moving a driver off another load', 'Bending one of your own rules'],
-    decision: {
-      title: 'No driver fits the Tuesday pickup',
-      facts: [['Pickup', 'Memphis, 8:00 AM'], ['Closest fit', 'Ben, free at 9:15 AM'], ['Why Zayn stopped', 'He’d be 75 minutes late']],
-      options: [
-        { label: 'Ask for 9:15', result: 'Cara asks the shipper for a 9:15 pickup. Ben is held until they answer.' },
-        { label: 'Leave it open', result: 'The load stays at the top of your list and Zayn keeps checking for a driver.' },
-      ],
-    },
+    card: { height: 394, alt: 'Zayn recommends Sofia Ramirez for order 1048207 and explains why. Buttons: Preassign, Find another.' },
     handoff: 'Plans the truck',
     passes: 'A driver, booked',
     questions: [
@@ -100,27 +86,20 @@ export const agents: Agent[] = [
     role: 'Tracking',
     menu: 'Spots delays and tells everyone',
     headline: 'Cara spots the delay and tells everyone.',
-    intro: 'She follows each truck from pickup to delivery. When it’s running late, she sorts out a new time with the receiver and updates the people waiting on it.',
+    intro: 'She follows each truck from pickup to delivery. When it’s running late, she works out the new arrival time, tells the customer and brings it to you.',
     steps: [
-      step('cara', 0, 4.1, 'Follows the truck', 'Marcus is loaded, on the road and due at 12:45.'),
-      step('cara', 4.1, 7.75, 'Notices the slowdown', 'Traffic past Chattanooga adds 20 minutes. The arrival time changes.'),
-      step('cara', 7.75, 12.35, 'Checks with the receiver', 'Peachtree Grocers can still take him at 1:05, at Dock 6.'),
-      step('cara', 12.35, 17, 'Updates everyone', 'Your TMS, the customer and dispatch all have the new time.'),
+      step('cara', 0, 3.2, 'Follows the truck', 'Every check call lands on the order: arrived, loaded, on the road.'),
+      step('cara', 3.2, 8.1, 'Catches the problem', 'A blown tire will take about 2.5 hours to fix.'),
+      step('cara', 8.1, 12.8, 'Tells the customer', 'Dana gets the new arrival time, 8:15 PM instead of 5:45.'),
+      step('cara', 12.8, 18.7, 'Brings it to you', 'The late order is on your dashboard until you mark it handled.'),
     ],
-    alone: ['Follows every load on the road', 'Updates arrival times in your TMS', 'Confirms small changes with the receiver', 'Tells the customer and dispatch'],
+    alone: ['Follows every load on the road', 'Updates arrival times in your TMS', 'Tells the customer when it changes', 'Files the signed receipt'],
     yours: ['A delivery that will miss its window', 'Anything that costs extra', 'Freight that may be damaged or too warm'],
-    decision: {
-      title: 'The Tulsa delivery will miss its window',
-      facts: [['Window closes', '4:00 PM'], ['New arrival', '5:10 PM'], ['Why Cara stopped', 'Waiting overnight costs $150']],
-      options: [
-        { label: 'Book 7 AM', result: 'Cara takes tomorrow’s 7 AM slot, then tells the driver and the customer.' },
-        { label: 'I’ll call', result: 'Cara pulls up the receiver’s number and holds her messages until you’re done.' },
-      ],
-    },
+    card: { height: 164, alt: 'Cara reports that order 1048207 will be late because of a blown tire, with the new arrival time. Button: Mark handled.' },
     handoff: 'Follows the delivery',
     passes: 'Delivered and signed',
     questions: [
-      ['Who does Cara contact?', 'The people already on the load: the driver, the receiver, the customer and your dispatch team.'],
+      ['Who does Cara contact?', 'The customer, by email, and your dispatch team, on the dashboard and in the TMS.'],
       ['Will customers get a message about every mile?', 'No. Cara writes when something they’re planning around has changed, like the arrival time.'],
       tms,
       ready('Cara'),
@@ -134,26 +113,19 @@ export const agents: Agent[] = [
     headline: 'Michael checks the paperwork and prepares the bill.',
     intro: 'He compares the signed receipt with the order and the agreed rate. Anything that doesn’t match is flagged before the invoice goes out.',
     steps: [
-      step('michael', 0, 3.45, 'Gets the signed receipt', 'Marcus sends it from the dock at 1:22 PM.'),
-      step('michael', 3.45, 7.35, 'Matches it to the order', '22 pallets, −10°F. The receipt and the order agree.'),
-      step('michael', 7.35, 11.95, 'Flags the extra charge', 'A $75 stop isn’t in the agreed rate, so Michael asks you.'),
-      step('michael', 11.95, 17, 'Prepares the invoice', '$2,150 with the receipt attached, ready for your OK.'),
+      step('michael', 0, 4.5, 'Reads the signed receipt', '20 of 22 pallets arrived, and the truck was held for three hours.'),
+      step('michael', 4.5, 7.8, 'Builds the invoice', 'Line haul, fuel and $180 for the wait.'),
+      step('michael', 7.8, 10.8, 'Flags what’s different', 'The missing pallets and the extra charge are pointed out before anything is sent.'),
+      step('michael', 10.8, 19.6, 'Sends it when you say so', 'You press Send invoice. Dana gets it by email and the order is marked Billed.'),
     ],
-    alone: ['Collects signed receipts', 'Checks them against the order and the rate', 'Prepares the invoice', 'Attaches the paperwork'],
+    alone: ['Reads signed receipts', 'Checks them against the order and the rate', 'Prepares the invoice', 'Notes anything that’s different'],
     yours: ['Sending the invoice', 'Charges that aren’t in the agreed rate', 'A receipt that doesn’t match the order'],
-    decision: {
-      title: 'The receipt is one pallet short',
-      facts: [['Order', '22 pallets'], ['Signed for', '21 pallets'], ['Why Michael stopped', 'The count doesn’t match']],
-      options: [
-        { label: 'Hold it', result: 'The invoice waits while Michael asks the driver for a photo of the load.' },
-        { label: 'Bill for 21', result: 'Michael changes the invoice to 21 pallets and notes why.' },
-      ],
-    },
+    card: { height: 287, alt: 'Michael asks to send invoice 77311 for $907.54, noting 20 of 22 pallets and $180 of detention. Buttons: Send invoice, Hold.' },
     handoff: 'Prepares the bill',
     passes: 'An invoice to approve',
     questions: [
-      ['Does Michael send invoices himself?', 'No. He prepares them and your billing team sends them.'],
-      ['What if a signature is missing?', 'He asks the driver for it and keeps the invoice on hold until it arrives.'],
+      ['Does Michael send invoices himself?', 'Not without your OK. He prepares each one and waits for you to press Send.'],
+      ['What if some of the freight is missing?', 'He compares the count on the receipt with the order and tells you before the invoice goes out.'],
       tms,
       ready('Michael'),
     ],

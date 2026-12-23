@@ -105,7 +105,7 @@ export function Workflow({ steps, label }: { steps: Step[]; label: string }) {
           </li>
         ))}
       </ol>
-      <p className="workflow-note">Sample data. Hyperfleets is in development.</p>
+      <p className="workflow-note">Recorded in Hyperfleets and our demo TMS with sample data, with waits shortened. Still in development.</p>
     </div>
   );
 }

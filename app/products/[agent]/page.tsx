@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Plus } from 'lucide-react';
 import { agents } from '@/components/marketing/agents';
 import { details } from '@/components/marketing/agent-detail';
-import { Decision } from '@/components/marketing/decision';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { SiteNav } from '@/components/marketing/site-nav';
 import { SmoothScroll } from '@/components/marketing/smooth-scroll';
@@ -21,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const agent = agents.find((item) => item.slug === slug);
   if (!agent) return {};
   const title = `${agent.name}, the ${agent.role.toLowerCase()} agent | Hyperfleets`;
-  const images = [{ url: `/products/${slug}.jpg`, width: 1600, height: 1000, alt: `${agent.name} working in a TMS` }];
+  const images = [{ url: `/products/${slug}-share.jpg`, width: 1600, height: 1000, alt: `${agent.name} working in a TMS` }];
   return {
     title,
     description: agent.intro,
@@ -61,7 +60,9 @@ export default async function AgentPage({ params }: Props) {
 
       <section className="product-detail" data-detail={agent.slug}>
         <div><h2>{detail.title}</h2><p>{detail.copy}</p></div>
-        {detail.body}
+        <div className="detail-shot" tabIndex={0} role="group" aria-label="Screenshot from the app">
+          <img src={`/products/${agent.slug}-detail.webp`} width={detail.width} height={detail.height} alt={detail.alt} loading="lazy" />
+        </div>
       </section>
 
       <section className="product-rules">
@@ -72,7 +73,7 @@ export default async function AgentPage({ params }: Props) {
             <div><h3>You decide</h3><ul>{agent.yours.map((item) => <li key={item}>{item}</li>)}</ul></div>
           </div>
         </div>
-        <div className="ps-stage rules-stage"><Decision agent={agent} index={index} /></div>
+        <div className="ps-stage rules-stage"><img className="rules-card" src={`/products/${agent.slug}-card.webp`} width={369} height={agent.card.height} alt={agent.card.alt} loading="lazy" /></div>
       </section>
 
       <section className="product-team" aria-labelledby="team-title">
