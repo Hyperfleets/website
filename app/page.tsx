@@ -98,6 +98,7 @@ export default function Home() {
           <article><span>01</span><h3>Work with the systems already in place.</h3><p>Connect transport, warehouse and fleet systems around each job. Keep existing systems as the source of record while reducing manual handoffs.</p></article>
           <article><span>02</span><h3>Make your operating knowledge usable.</h3><p>Customer instructions, loading cutoffs and approval rules belong in the workflow, so routine decisions follow the same procedures as your team.</p></article>
           <article><span>03</span><h3>Keep people in charge of exceptions.</h3><p>When information is missing or no assignment meets the rules, bring the issue to the team. Show what changed, what was checked and what needs a decision.</p></article>
+          <article><span>04</span><h3>Move more loads with the team you have.</h3><p>The agents take on routine order entry, customer updates and billing, so growing doesn’t have to mean hiring another dispatcher.</p></article>
         </div>
       </section>
       <SiteFooter />
